@@ -1,0 +1,11 @@
+build/
+.vscode/
+.idea/
+*.o
+*.a
+*.so
+*.dylib
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
