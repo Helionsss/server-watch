@@ -10,6 +10,12 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic -Werror")
 include(FetchContent)
 
 FetchContent_Declare(
+    Boost
+    URL https://sourceforge.net/projects/boost/files/boost/1.84.0/boost_1_84_0.tar.gz/download
+)
+FetchContent_MakeAvailable(Boost)
+
+FetchContent_Declare(
     googletest
     GIT_REPOSITORY https://github.com/google/googletest.git
     GIT_TAG v1.14.0
@@ -24,7 +30,8 @@ file(GLOB_RECURSE SOURCES "src/*.cpp")
 file(GLOB_RECURSE HEADERS "include/*.hpp")
 
 add_library(serverwatch_lib ${SOURCES} ${HEADERS})
-target_include_directories(serverwatch_lib PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_include_directories(serverwatch_lib PUBLIC ${CMAKE_SOURCE_DIR}/include ${boost_SOURCE_DIR})
+target_link_libraries(serverwatch_lib PUBLIC pthread)
 
 file(GLOB_RECURSE TEST_SOURCES "tests/*.cpp")
 add_executable(serverwatch_tests ${TEST_SOURCES})
